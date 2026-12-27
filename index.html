@@ -1,282 +1,482 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>قفل الوردية - 80mm/88mm</title>
+  <title>WE CARE AS U CARE — Manual Shift Closing</title>
   <style>
     :root {
-      --bg: #f4f5f7;
-      --paper: #ffffff;
-      --ink: #141619;
-      --muted: #5c6470;
-      --line: #d6dae0;
-      --accent: #111827;
-      --ok: #15803d;
-      --warn: #b91c1c;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #111827;
+      --soft: #f3f4f6;
+      --bg: #eef0f3;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px;
+      padding: 14px;
       background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-    .sheet {
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    }
-    h1 {
-      margin: 0 0 4px;
-      font-size: 18px;
-      text-align: center;
-    }
-    .sub {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed var(--line);
-      padding-bottom: 10px;
-    }
-    .row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .field {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 10px;
-    }
-    label {
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--muted);
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 14px;
-      background: #fff;
-      color: var(--ink);
-    }
-    textarea { min-height: 64px; resize: vertical; }
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin: 14px 0 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-    }
-    .summary-box {
-      background: #f9fafb;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 12px;
+      font-family: "Courier New", Courier, monospace;
       font-size: 13px;
     }
-    .sum-line {
-      display: flex;
-      justify-content: space-between;
-      margin: 4px 0;
-    }
-    .sum-line.total {
-      font-weight: 700;
-      font-size: 15px;
-      border-top: 1px solid var(--line);
-      padding-top: 6px;
-      margin-top: 6px;
-    }
-    .ok { color: var(--ok); }
-    .warn { color: var(--warn); }
-    .actions {
+    .toolbar {
+      max-width: 440px;
+      margin: 0 auto 12px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-    button {
-      padding: 10px 12px;
-      border: 0;
+    .mode-switch {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .toolbar button {
+      padding: 9px 10px;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
+      border: 1px solid #111827;
+      background: #fff;
+      color: #111827;
+      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-secondary { background: #e5e7eb; color: var(--ink); }
-    .btn-full { grid-column: 1 / -1; }
-    .status {
-      margin-top: 8px;
-      font-size: 12px;
+    .toolbar button.active,
+    .toolbar button.primary {
+      background: #111827;
+      color: #fff;
+    }
+    .slip {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 18px 16px 28px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .center { text-align: center; }
+    .brand { font-size: 16px; font-weight: 800; letter-spacing: 0.5px; text-decoration: underline; }
+    .title { font-size: 13px; font-weight: 700; margin: 4px 0 14px; }
+    .line-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .line-field label { white-space: nowrap; font-weight: 700; }
+    .line-field input,
+    .line-field select {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      border-bottom: 1.5px solid var(--line);
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 2px 4px;
+      outline: none;
+    }
+    .sec-title {
       text-align: center;
+      font-weight: 800;
+      text-decoration: underline;
+      margin: 16px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 5px 6px;
+      text-align: center;
+    }
+    th { font-weight: 800; background: #fafafa; }
+    td input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      text-align: center;
+      outline: none;
+    }
+    .num-right { text-align: right; font-weight: 700; }
+    .check-list { margin: 8px 0 14px; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 7px 0;
+      font-weight: 700;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #111827;
+      flex: 0 0 auto;
+    }
+    .comment-box {
+      width: 100%;
+      min-height: 76px;
+      border: 1.5px solid var(--line);
+      padding: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+    }
+    .qty-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .qty-cell input[type="text"] {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 1px 2px;
+    }
+    .qty-cell input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #111827;
+    }
+    .handwrite-mode .fillable-only { display: none; }
+    .status-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 12px;
       color: var(--muted);
-      min-height: 18px;
+      min-height: 16px;
     }
     @media print {
       body { background: #fff; padding: 0; }
-      .sheet { border: 0; box-shadow: none; max-width: 100%; padding: 0; }
-      .actions, .status { display: none; }
+      .toolbar { display: none; }
+      .slip { box-shadow: none; max-width: 80mm; width: 80mm; padding: 4mm; }
     }
   </style>
 </head>
-<body>
-  <form class="sheet" id="shiftForm" onsubmit="return false;">
-    <h1>إغلاق الوردية</h1>
-    <div class="sub">تقرير إيصال 80mm / 88mm</div>
+<body class="fillable-mode">
+  <div class="toolbar">
+    <div class="mode-switch">
+      <button type="button" id="blankBtn">Blank (Handwrite)</button>
+      <button type="button" id="fillableBtn" class="active">Fillable</button>
+    </div>
+    <button type="button" id="clearBtn">Clear All Fields</button>
+    <button type="button" id="mailAppBtn">Mail App</button>
+    <button type="button" id="waBtn">WhatsApp Doctor</button>
+    <button type="button" id="auditMailBtn">Email Audit Copy</button>
+    <button type="button" id="sendEmailBtn" class="primary">Send to Email</button>
+    <button type="button" id="printBtn">Print 80mm Slip</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
 
-    <div class="row">
-      <div class="field">
-        <label for="branch">الفرع</label>
-        <input id="branch" type="text" placeholder="مثال: فليمنج" required />
-      </div>
-      <div class="field">
-        <label for="shift">الوردية</label>
-        <select id="shift">
-          <option>صباحية</option>
-          <option>مسائية</option>
-          <option>نجيلة</option>
-        </select>
-      </div>
-    </div>
+  <div class="slip" id="slip">
+    <div class="center brand">WE CARE AS U CARE</div>
+    <div class="center title">MANUAL SHIFT CLOSING</div>
 
-    <div class="row">
-      <div class="field">
-        <label for="pharmacist">الصيدلي</label>
-        <input id="pharmacist" type="text" placeholder="الاسم" required />
-      </div>
-      <div class="field">
-        <label for="date">التاريخ والوقت</label>
-        <input id="date" type="datetime-local" />
-      </div>
+    <div class="line-field">
+      <label for="drName">Dr.:</label>
+      <input id="drName" type="text" placeholder="Doctor name" />
     </div>
-
-    <div class="section-title">الافتتاحي والتحصيلات</div>
-    <div class="field">
-      <label for="openingCash">الدرج الافتتاحي</label>
-      <input id="openingCash" type="number" step="0.01" value="0" />
+    <div class="line-field">
+      <label for="startSerial">Start serial no.:</label>
+      <input id="startSerial" type="text" />
     </div>
-    <div class="row">
-      <div class="field">
-        <label for="cashSales">مبيعات الكاش</label>
-        <input id="cashSales" type="number" step="0.01" value="0" />
-      </div>
-      <div class="field">
-        <label for="cardSales">الشبكة / فيزا</label>
-        <input id="cardSales" type="number" step="0.01" value="0" />
-      </div>
-    </div>
-    <div class="row">
-      <div class="field">
-        <label for="walletSales">إنستا باي / محافظ</label>
-        <input id="walletSales" type="number" step="0.01" value="0" />
-      </div>
-      <div class="field">
-        <label for="expenses">المصروفات والسحوبات</label>
-        <input id="expenses" type="number" step="0.01" value="0" />
-      </div>
+    <div class="line-field">
+      <label for="endSerial">End serial no.:</label>
+      <input id="endSerial" type="text" />
     </div>
 
-    <div class="section-title">الدرج المعدود</div>
-    <div class="field">
-      <label for="countedCash">الكاش الفعلي في الدرج</label>
-      <input id="countedCash" type="number" step="0.01" value="0" />
+    <div class="sec-title">Cash Count (Auto-Calculate)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Count</th>
+          <th>Bill</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="billsBody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="2" class="num-right">Total Cash Count:</td>
+          <td id="cashCountTotal">0</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="sec-title">Real Visa</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Real Visa</th>
+          <th>Real Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SuperPay</td><td><input type="number" step="0.01" class="visa-input" data-name="SuperPay" /></td></tr>
+        <tr><td>Fawry</td><td><input type="number" step="0.01" class="visa-input" data-name="Fawry" /></td></tr>
+        <tr><td>Geidea</td><td><input type="number" step="0.01" class="visa-input" data-name="Geidea" /></td></tr>
+        <tr><td>InstaPay</td><td><input type="number" step="0.01" class="visa-input" data-name="InstaPay" /></td></tr>
+      </tbody>
+    </table>
+
+    <div class="line-field">
+      <label>Total Visas:</label>
+      <input id="totalVisas" type="text" readonly value="0.00" />
+    </div>
+    <div class="line-field">
+      <label>Visa + Cash =</label>
+      <input id="visaPlusCash" type="text" readonly value="0.00" />
     </div>
 
-    <div class="field">
-      <label for="notes">ملاحظات التسليم</label>
-      <textarea id="notes" placeholder="الخزنة، بونات التأمين، العجز..."></textarea>
+    <div class="sec-title">Credit Report</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Credit Name</th>
+          <th>Cash / Credit</th>
+        </tr>
+      </thead>
+      <tbody id="creditBody"></tbody>
+    </table>
+
+    <div class="sec-title">Sales Return Cash Report</div>
+    <div class="line-field"><label for="retCashSerials">No. of Serials:</label><input id="retCashSerials" type="text" /></div>
+    <div class="line-field"><label for="retCashTotal">Total:</label><input id="retCashTotal" type="number" step="0.01" /></div>
+
+    <div class="sec-title">Sales Return Credit Report</div>
+    <div class="line-field"><label for="retCredSerials">No. of Serials:</label><input id="retCredSerials" type="text" /></div>
+    <div class="line-field"><label for="retCredTotal">Total:</label><input id="retCredTotal" type="number" step="0.01" /></div>
+
+    <div class="sec-title">Items Must Update Quantity</div>
+    <table id="qtyTable"></table>
+
+    <div class="sec-title">Check list:</div>
+    <div class="check-list" id="checklist">
+      <label class="check-item"><input type="checkbox" /> Clean coat</label>
+      <label class="check-item"><input type="checkbox" /> Just on time for arrival</label>
+      <label class="check-item"><input type="checkbox" /> Accurate purchase order finished</label>
+      <label class="check-item"><input type="checkbox" /> Checked WhatsApp</label>
+      <label class="check-item"><input type="checkbox" /> Checked any late delivery</label>
+      <label class="check-item"><input type="checkbox" /> Checked clean counter</label>
+      <label class="check-item"><input type="checkbox" /> Target achieved</label>
+      <label class="check-item"><input type="checkbox" /> Task achieved</label>
     </div>
 
-    <div class="summary-box">
-      <div class="sum-line"><span>إجمالي المبيعات</span><strong id="totalSales">0.00</strong></div>
-      <div class="sum-line"><span>الكاش المفترض</span><strong id="expectedCash">0.00</strong></div>
-      <div class="sum-line total">
-        <span>العجز / الزيادة</span>
-        <strong id="variance">0.00</strong>
-      </div>
-    </div>
+    <div class="sec-title">Owner Review &amp; Audit</div>
+    <div class="line-field"><label for="drWa">Dr. WhatsApp:</label><input id="drWa" type="tel" placeholder="2010..." /></div>
+    <div class="line-field"><label for="drEmail">Dr. Email:</label><input id="drEmail" type="email" placeholder="dr@example.com" /></div>
+    <div class="line-field"><label for="systemTotal">System Total:</label><input id="systemTotal" type="number" step="0.01" /></div>
+    <div class="line-field"><label for="realCash">Real Cash:</label><input id="realCash" type="number" step="0.01" /></div>
 
-    <div class="actions">
-      <button type="button" class="btn-primary" id="copyBtn">نسخ الملخص</button>
-      <button type="button" class="btn-secondary" id="printBtn">طباعة الإيصال</button>
-      <button type="reset" class="btn-secondary btn-full" id="resetBtn">مسح البيانات</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Real Visa</th>
+          <th>Real Amount</th>
+        </tr>
+      </thead>
+      <tbody id="auditVisaBody"></tbody>
+    </table>
+
+    <div class="line-field"><label>Real Total (Cash+Visa):</label><input id="realTotalAudit" type="text" readonly value="0.00" /></div>
+    <div class="line-field"><label>Difference:</label><input id="differenceAudit" type="text" readonly value="0.00" /></div>
+    <div class="line-field">
+      <label for="targetStatus">Target Status:</label>
+      <select id="targetStatus">
+        <option value="">Met / Not Met</option>
+        <option value="Met">Met</option>
+        <option value="Not Met">Not Met</option>
+      </select>
     </div>
-    <div class="status" id="status"></div>
-  </form>
+    <div class="line-field">
+      <label for="checklistAudit">Checklist Audit:</label>
+      <select id="checklistAudit">
+        <option value="">Accurate / Mismatch</option>
+        <option value="Accurate">Accurate</option>
+        <option value="Mismatch">Mismatch</option>
+      </select>
+    </div>
+    <div class="line-field" style="display:block;">
+      <label for="ownerComment" style="display:block; margin-bottom:6px;">Owner Comment:</label>
+      <textarea id="ownerComment" class="comment-box"></textarea>
+    </div>
+  </div>
 
   <script>
-    const $ = (id) => document.getElementById(id);
-    const num = (id) => parseFloat($(id).value) || 0;
-    const fmt = (n) => n.toFixed(2);
-
-    const dateInput = $("date");
-    const now = new Date();
-    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-    dateInput.value = now.toISOString().slice(0, 16);
-
-    function recalc() {
-      const opening = num("openingCash");
-      const cash = num("cashSales");
-      const card = num("cardSales");
-      const wallet = num("walletSales");
-      const expenses = num("expenses");
-      const counted = num("countedCash");
-
-      const totalSales = cash + card + wallet;
-      const expectedCash = opening + cash - expenses;
-      const variance = counted - expectedCash;
-
-      $("totalSales").textContent = fmt(totalSales);
-      $("expectedCash").textContent = fmt(expectedCash);
-
-      const varEl = $("variance");
-      varEl.textContent = (variance > 0 ? "+" : "") + fmt(variance);
-      varEl.className = Math.abs(variance) < 0.005 ? "ok" : "warn";
-    }
-
-    function buildSummary() {
-      return [
-        `إغلاق الوردية — ${$("branch").value || "الفرع"} (${$("shift").value})`,
-        `الصيدلي: ${$("pharmacist").value || "-"}`,
-        `الوقت: ${$("date").value || "-"}`,
-        `إجمالي المبيعات: ${$("totalSales").textContent}`,
-        `الكاش المفترض: ${$("expectedCash").textContent}`,
-        `الكاش المعدود: ${fmt(num("countedCash"))}`,
-        `الفارق: ${$("variance").textContent}`,
-        $("notes").value ? `ملاحظات: ${$("notes").value}` : ""
-      ].filter(Boolean).join("\n");
-    }
-
-    $("shiftForm").addEventListener("input", recalc);
-    $("resetBtn").addEventListener("click", () => setTimeout(recalc, 0));
-
-    $("copyBtn").addEventListener("click", async () => {
-      const text = buildSummary();
-      try {
-        await navigator.clipboard.writeText(text);
-        $("status").textContent = "تم نسخ الملخص لواتساب.";
-      } catch {
-        $("status").textContent = "انسخ النص يدوياً أو استخدم الطباعة.";
-      }
+    const bills = [200, 100, 50, 20, 10, 5];
+    const billsBody = document.getElementById("billsBody");
+    bills.forEach((b) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="number" min="0" step="1" class="bill-count" data-bill="${b}" /></td>
+        <td>× ${b}</td>
+        <td class="bill-sub" data-bill="${b}">0</td>
+      `;
+      billsBody.appendChild(tr);
     });
 
-    $("printBtn").addEventListener("click", () => window.print());
+    const creditBody = document.getElementById("creditBody");
+    for (let i = 0; i < 6; i++) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><input type="text" class="credit-name" /></td>
+        <td><input type="number" step="0.01" class="credit-val" /></td>
+      `;
+      creditBody.appendChild(tr);
+    }
+
+    const qtyTable = document.getElementById("qtyTable");
+    let qtyHtml = "<tbody>";
+    for (let r = 0; r < 4; r++) {
+      qtyHtml += `<tr>
+        <td><div class="qty-cell"><input type="text" class="qty-item" /><span>±</span><input type="checkbox" class="qty-flag" /></div></td>
+        <td><div class="qty-cell"><input type="text" class="qty-item" /><span>±</span><input type="checkbox" class="qty-flag" /></div></td>
+      </tr>`;
+    }
+    qtyHtml += "</tbody>";
+    qtyTable.innerHTML = qtyHtml;
+
+    const visaNames = ["SuperPay", "Fawry", "Geidea", "InstaPay"];
+    const auditVisaBody = document.getElementById("auditVisaBody");
+    visaNames.forEach((name) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${name}</td>
+        <td><input type="number" step="0.01" class="audit-visa-input" data-name="${name}" /></td>
+      `;
+      auditVisaBody.appendChild(tr);
+    });
+
+    const num = (v) => parseFloat(v) || 0;
+    const fmt = (n) => n.toFixed(2);
+
+    function recalc() {
+      let cashCount = 0;
+      document.querySelectorAll(".bill-count").forEach((inp) => {
+        const bill = num(inp.dataset.bill);
+        const sub = num(inp.value) * bill;
+        cashCount += sub;
+        document.querySelector(`.bill-sub[data-bill="${bill}"]`).textContent = sub;
+      });
+      document.getElementById("cashCountTotal").textContent = cashCount;
+
+      let totalVisas = 0;
+      document.querySelectorAll(".visa-input").forEach((inp) => {
+        totalVisas += num(inp.value);
+      });
+      document.getElementById("totalVisas").value = fmt(totalVisas);
+
+      const realCashInput = document.getElementById("realCash");
+      const effectiveCash = realCashInput.value !== "" ? num(realCashInput.value) : cashCount;
+      document.getElementById("visaPlusCash").value = fmt(totalVisas + effectiveCash);
+
+      let auditVisas = 0;
+      document.querySelectorAll(".audit-visa-input").forEach((inp) => {
+        auditVisas += num(inp.value);
+      });
+      const realTotalAudit = effectiveCash + auditVisas;
+      document.getElementById("realTotalAudit").value = fmt(realTotalAudit);
+
+      const systemTotal = num(document.getElementById("systemTotal").value);
+      const diff = realTotalAudit - systemTotal;
+      document.getElementById("differenceAudit").value = (diff > 0 ? "+" : "") + fmt(diff);
+    }
+
+    function buildReportText() {
+      const checks = Array.from(document.querySelectorAll("#checklist .check-item")).map((el) => {
+        const checked = el.querySelector("input").checked ? "[x]" : "[ ]";
+        return `${checked} ${el.textContent.trim()}`;
+      });
+      const visas = Array.from(document.querySelectorAll(".visa-input"))
+        .map((i) => `${i.dataset.name}: ${fmt(num(i.value))}`).join(" | ");
+      const auditVisas = Array.from(document.querySelectorAll(".audit-visa-input"))
+        .map((i) => `${i.dataset.name}: ${fmt(num(i.value))}`).join(" | ");
+
+      return [
+        "WE CARE AS U CARE — MANUAL SHIFT CLOSING",
+        `Dr.: ${document.getElementById("drName").value || "-"}`,
+        `Serials: ${document.getElementById("startSerial").value || "-"} -> ${document.getElementById("endSerial").value || "-"}`,
+        `Cash Count Total: ${document.getElementById("cashCountTotal").textContent}`,
+        `Real Visa: ${visas}`,
+        `Total Visas: ${document.getElementById("totalVisas").value}`,
+        `Visa + Cash: ${document.getElementById("visaPlusCash").value}`,
+        `Sales Return Cash: ${document.getElementById("retCashSerials").value || "-"} | ${fmt(num(document.getElementById("retCashTotal").value))}`,
+        `Sales Return Credit: ${document.getElementById("retCredSerials").value || "-"} | ${fmt(num(document.getElementById("retCredTotal").value))}`,
+        "Checklist:",
+        ...checks,
+        "--- OWNER REVIEW & AUDIT ---",
+        `Dr. WhatsApp: ${document.getElementById("drWa").value || "-"}`,
+        `Dr. Email: ${document.getElementById("drEmail").value || "-"}`,
+        `System Total: ${fmt(num(document.getElementById("systemTotal").value))}`,
+        `Real Cash: ${fmt(num(document.getElementById("realCash").value))}`,
+        `Audit Visa: ${auditVisas}`,
+        `Real Total (Cash+Visa): ${document.getElementById("realTotalAudit").value}`,
+        `Difference: ${document.getElementById("differenceAudit").value}`,
+        `Target Status: ${document.getElementById("targetStatus").value || "Met / Not Met"}`,
+        `Checklist Audit: ${document.getElementById("checklistAudit").value || "Accurate / Mismatch"}`,
+        `Owner Comment: ${document.getElementById("ownerComment").value || "-"}`
+      ].join("\n");
+    }
+
+    function openMail(toAddress, subjectPrefix) {
+      const subject = encodeURIComponent(`${subjectPrefix} — ${document.getElementById("drName").value || "Shift"}`);
+      const body = encodeURIComponent(buildReportText());
+      window.location.href = `mailto:${encodeURIComponent(toAddress || "")}?subject=${subject}&body=${body}`;
+    }
+
+    document.getElementById("slip").addEventListener("input", recalc);
+    document.getElementById("blankBtn").addEventListener("click", () => {
+      document.body.classList.remove("fillable-mode");
+      document.body.classList.add("handwrite-mode");
+      document.getElementById("blankBtn").classList.add("active");
+      document.getElementById("fillableBtn").classList.remove("active");
+    });
+    document.getElementById("fillableBtn").addEventListener("click", () => {
+      document.body.classList.remove("handwrite-mode");
+      document.body.classList.add("fillable-mode");
+      document.getElementById("fillableBtn").classList.add("active");
+      document.getElementById("blankBtn").classList.remove("active");
+    });
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.querySelectorAll("#slip input, #slip textarea").forEach((el) => {
+        if (el.type === "checkbox") el.checked = false;
+        else if (!el.readOnly) el.value = "";
+      });
+      document.querySelectorAll("#slip select").forEach((el) => { el.selectedIndex = 0; });
+      recalc();
+      document.getElementById("statusMsg").textContent = "All fields cleared.";
+    });
+    document.getElementById("mailAppBtn").addEventListener("click", () => {
+      openMail(document.getElementById("drEmail").value, "Shift Closing Report");
+    });
+    document.getElementById("auditMailBtn").addEventListener("click", () => {
+      openMail(document.getElementById("drEmail").value, "Shift Audit Copy");
+    });
+    document.getElementById("sendEmailBtn").addEventListener("click", async () => {
+      const text = buildReportText();
+      try { await navigator.clipboard.writeText(text); } catch {}
+      openMail(document.getElementById("drEmail").value, "Shift Closing & Audit");
+      document.getElementById("statusMsg").textContent = "Opened Mail & copied report to clipboard.";
+    });
+    document.getElementById("waBtn").addEventListener("click", () => {
+      const phone = (document.getElementById("drWa").value || "").replace(/\D/g, "");
+      const msg = encodeURIComponent(buildReportText());
+      const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, "_blank", "noopener");
+    });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
     recalc();
   </script>
 </body>
