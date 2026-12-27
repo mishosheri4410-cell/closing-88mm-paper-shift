@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shift Closing — 80mm/88mm</title>
+  <title>قفل الوردية - 80mm/88mm</title>
   <style>
     :root {
       --bg: #f4f5f7;
@@ -25,7 +25,7 @@
     }
     .sheet {
       width: 100%;
-      max-width: 340px; /* ~80mm/88mm receipt feel on screen */
+      max-width: 340px;
       margin: 0 auto;
       background: var(--paper);
       border: 1px solid var(--line);
@@ -137,85 +137,85 @@
 </head>
 <body>
   <form class="sheet" id="shiftForm" onsubmit="return false;">
-    <h1>Shift Closing</h1>
-    <div class="sub">80mm / 88mm Receipt Report</div>
+    <h1>إغلاق الوردية</h1>
+    <div class="sub">تقرير إيصال 80mm / 88mm</div>
 
     <div class="row">
       <div class="field">
-        <label for="branch">Branch</label>
-        <input id="branch" type="text" placeholder="e.g. Fleming" required />
+        <label for="branch">الفرع</label>
+        <input id="branch" type="text" placeholder="مثال: فليمنج" required />
       </div>
       <div class="field">
-        <label for="shift">Shift</label>
+        <label for="shift">الوردية</label>
         <select id="shift">
-          <option>Morning</option>
-          <option>Evening</option>
-          <option>Night</option>
+          <option>صباحية</option>
+          <option>مسائية</option>
+          <option>نجيلة</option>
         </select>
       </div>
     </div>
 
     <div class="row">
       <div class="field">
-        <label for="pharmacist">Pharmacist</label>
-        <input id="pharmacist" type="text" placeholder="Name" required />
+        <label for="pharmacist">الصيدلي</label>
+        <input id="pharmacist" type="text" placeholder="الاسم" required />
       </div>
       <div class="field">
-        <label for="date">Date & Time</label>
+        <label for="date">التاريخ والوقت</label>
         <input id="date" type="datetime-local" />
       </div>
     </div>
 
-    <div class="section-title">Opening & Collections</div>
+    <div class="section-title">الافتتاحي والتحصيلات</div>
     <div class="field">
-      <label for="openingCash">Opening Cash Drawer</label>
+      <label for="openingCash">الدرج الافتتاحي</label>
       <input id="openingCash" type="number" step="0.01" value="0" />
     </div>
     <div class="row">
       <div class="field">
-        <label for="cashSales">Cash Sales</label>
+        <label for="cashSales">مبيعات الكاش</label>
         <input id="cashSales" type="number" step="0.01" value="0" />
       </div>
       <div class="field">
-        <label for="cardSales">POS / Card</label>
+        <label for="cardSales">الشبكة / فيزا</label>
         <input id="cardSales" type="number" step="0.01" value="0" />
       </div>
     </div>
     <div class="row">
       <div class="field">
-        <label for="walletSales">Instapay / Wallets</label>
+        <label for="walletSales">إنستا باي / محافظ</label>
         <input id="walletSales" type="number" step="0.01" value="0" />
       </div>
       <div class="field">
-        <label for="expenses">Payouts / Expenses</label>
+        <label for="expenses">المصروفات والسحوبات</label>
         <input id="expenses" type="number" step="0.01" value="0" />
       </div>
     </div>
 
-    <div class="section-title">Counted Drawer</div>
+    <div class="section-title">الدرج المعدود</div>
     <div class="field">
-      <label for="countedCash">Actual Cash Counted</label>
+      <label for="countedCash">الكاش الفعلي في الدرج</label>
       <input id="countedCash" type="number" step="0.01" value="0" />
     </div>
 
     <div class="field">
-      <label for="notes">Handover Notes</label>
-      <textarea id="notes" placeholder="Safe custody, insurance batches, variances..."></textarea>
+      <label for="notes">ملاحظات التسليم</label>
+      <textarea id="notes" placeholder="الخزنة، بونات التأمين، العجز..."></textarea>
     </div>
 
     <div class="summary-box">
-      <div class="sum-line"><span>Total Sales</span><strong id="totalSales">0.00</strong></div>
-      <div class="sum-line"><span>Expected Cash</span><strong id="expectedCash">0.00</strong></div>
+      <div class="sum-line"><span>إجمالي المبيعات</span><strong id="totalSales">0.00</strong></div>
+      <div class="sum-line"><span>الكاش المفترض</span><strong id="expectedCash">0.00</strong></div>
       <div class="sum-line total">
-        <span>Variance (Counted - Expected)</span>
+        <span>العجز / الزيادة</span>
         <strong id="variance">0.00</strong>
       </div>
     </div>
 
     <div class="actions">
-      <button type="button" class="btn-primary" id="copyBtn">Copy Summary</button>
-      <button type="button" class="btn-secondary" id="printBtn">Print Receipt</button>
-      <button type="reset" class="btn-secondary btn-full" id="resetBtn">Clear Form</button>
+      <button type="button" class="btn-primary" id="copyBtn">نسخ الملخص</button>
+      <button type="button" class="btn-secondary" id="printBtn">طباعة الإيصال</button>
+      <button type="reset" class="btn-secondary btn-full" id="resetBtn">مسح البيانات</button>
     </div>
     <div class="status" id="status"></div>
   </form>
@@ -252,14 +252,14 @@
 
     function buildSummary() {
       return [
-        `SHIFT CLOSING — ${$("branch").value || "Branch"} (${$("shift").value})`,
-        `Pharmacist: ${$("pharmacist").value || "-"}`,
-        `Time: ${$("date").value || "-"}`,
-        `Total Sales: ${$("totalSales").textContent}`,
-        `Expected Cash: ${$("expectedCash").textContent}`,
-        `Counted Cash: ${fmt(num("countedCash"))}`,
-        `Variance: ${$("variance").textContent}`,
-        $("notes").value ? `Notes: ${$("notes").value}` : ""
+        `إغلاق الوردية — ${$("branch").value || "الفرع"} (${$("shift").value})`,
+        `الصيدلي: ${$("pharmacist").value || "-"}`,
+        `الوقت: ${$("date").value || "-"}`,
+        `إجمالي المبيعات: ${$("totalSales").textContent}`,
+        `الكاش المفترض: ${$("expectedCash").textContent}`,
+        `الكاش المعدود: ${fmt(num("countedCash"))}`,
+        `الفارق: ${$("variance").textContent}`,
+        $("notes").value ? `ملاحظات: ${$("notes").value}` : ""
       ].filter(Boolean).join("\n");
     }
 
@@ -270,9 +270,9 @@
       const text = buildSummary();
       try {
         await navigator.clipboard.writeText(text);
-        $("status").textContent = "Summary copied for WhatsApp / Telegram.";
+        $("status").textContent = "تم نسخ الملخص لواتساب.";
       } catch {
-        $("status").textContent = "Select text manually or use Print Receipt.";
+        $("status").textContent = "انسخ النص يدوياً أو استخدم الطباعة.";
       }
     });
 
