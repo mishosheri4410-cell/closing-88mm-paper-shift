@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shift Closing — 80mm/88mm</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --paper: #ffffff;
+      --ink: #141619;
+      --muted: #5c6470;
+      --line: #d6dae0;
+      --accent: #111827;
+      --ok: #15803d;
+      --warn: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .sheet {
+      width: 100%;
+      max-width: 340px; /* ~80mm/88mm receipt feel on screen */
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      text-align: center;
+    }
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 10px;
+    }
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 64px; resize: vertical; }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 14px 0 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+    .summary-box {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    .sum-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
+    }
+    .sum-line.total {
+      font-weight: 700;
+      font-size: 15px;
+      border-top: 1px solid var(--line);
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    button {
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: #e5e7eb; color: var(--ink); }
+    .btn-full { grid-column: 1 / -1; }
+    .status {
+      margin-top: 8px;
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+      min-height: 18px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { border: 0; box-shadow: none; max-width: 100%; padding: 0; }
+      .actions, .status { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <form class="sheet" id="shiftForm" onsubmit="return false;">
+    <h1>Shift Closing</h1>
+    <div class="sub">80mm / 88mm Receipt Report</div>
+
+    <div class="row">
+      <div class="field">
+        <label for="branch">Branch</label>
+        <input id="branch" type="text" placeholder="e.g. Fleming" required />
+      </div>
+      <div class="field">
+        <label for="shift">Shift</label>
+        <select id="shift">
+          <option>Morning</option>
+          <option>Evening</option>
+          <option>Night</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="pharmacist">Pharmacist</label>
+        <input id="pharmacist" type="text" placeholder="Name" required />
+      </div>
+      <div class="field">
+        <label for="date">Date & Time</label>
+        <input id="date" type="datetime-local" />
+      </div>
+    </div>
+
+    <div class="section-title">Opening & Collections</div>
+    <div class="field">
+      <label for="openingCash">Opening Cash Drawer</label>
+      <input id="openingCash" type="number" step="0.01" value="0" />
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="cashSales">Cash Sales</label>
+        <input id="cashSales" type="number" step="0.01" value="0" />
+      </div>
+      <div class="field">
+        <label for="cardSales">POS / Card</label>
+        <input id="cardSales" type="number" step="0.01" value="0" />
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="walletSales">Instapay / Wallets</label>
+        <input id="walletSales" type="number" step="0.01" value="0" />
+      </div>
+      <div class="field">
+        <label for="expenses">Payouts / Expenses</label>
+        <input id="expenses" type="number" step="0.01" value="0" />
+      </div>
+    </div>
+
+    <div class="section-title">Counted Drawer</div>
+    <div class="field">
+      <label for="countedCash">Actual Cash Counted</label>
+      <input id="countedCash" type="number" step="0.01" value="0" />
+    </div>
+
+    <div class="field">
+      <label for="notes">Handover Notes</label>
+      <textarea id="notes" placeholder="Safe custody, insurance batches, variances..."></textarea>
+    </div>
+
+    <div class="summary-box">
+      <div class="sum-line"><span>Total Sales</span><strong id="totalSales">0.00</strong></div>
+      <div class="sum-line"><span>Expected Cash</span><strong id="expectedCash">0.00</strong></div>
+      <div class="sum-line total">
+        <span>Variance (Counted - Expected)</span>
+        <strong id="variance">0.00</strong>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-primary" id="copyBtn">Copy Summary</button>
+      <button type="button" class="btn-secondary" id="printBtn">Print Receipt</button>
+      <button type="reset" class="btn-secondary btn-full" id="resetBtn">Clear Form</button>
+    </div>
+    <div class="status" id="status"></div>
+  </form>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const num = (id) => parseFloat($(id).value) || 0;
+    const fmt = (n) => n.toFixed(2);
+
+    const dateInput = $("date");
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    dateInput.value = now.toISOString().slice(0, 16);
+
+    function recalc() {
+      const opening = num("openingCash");
+      const cash = num("cashSales");
+      const card = num("cardSales");
+      const wallet = num("walletSales");
+      const expenses = num("expenses");
+      const counted = num("countedCash");
+
+      const totalSales = cash + card + wallet;
+      const expectedCash = opening + cash - expenses;
+      const variance = counted - expectedCash;
+
+      $("totalSales").textContent = fmt(totalSales);
+      $("expectedCash").textContent = fmt(expectedCash);
+
+      const varEl = $("variance");
+      varEl.textContent = (variance > 0 ? "+" : "") + fmt(variance);
+      varEl.className = Math.abs(variance) < 0.005 ? "ok" : "warn";
+    }
+
+    function buildSummary() {
+      return [
+        `SHIFT CLOSING — ${$("branch").value || "Branch"} (${$("shift").value})`,
+        `Pharmacist: ${$("pharmacist").value || "-"}`,
+        `Time: ${$("date").value || "-"}`,
+        `Total Sales: ${$("totalSales").textContent}`,
+        `Expected Cash: ${$("expectedCash").textContent}`,
+        `Counted Cash: ${fmt(num("countedCash"))}`,
+        `Variance: ${$("variance").textContent}`,
+        $("notes").value ? `Notes: ${$("notes").value}` : ""
+      ].filter(Boolean).join("\n");
+    }
+
+    $("shiftForm").addEventListener("input", recalc);
+    $("resetBtn").addEventListener("click", () => setTimeout(recalc, 0));
+
+    $("copyBtn").addEventListener("click", async () => {
+      const text = buildSummary();
+      try {
+        await navigator.clipboard.writeText(text);
+        $("status").textContent = "Summary copied for WhatsApp / Telegram.";
+      } catch {
+        $("status").textContent = "Select text manually or use Print Receipt.";
+      }
+    });
+
+    $("printBtn").addEventListener("click", () => window.print());
+    recalc();
+  </script>
+</body>
+</html>
